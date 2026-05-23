@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>E-Commerce — Project Scope</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0e0e0e;
+  --surface: #161616;
+  --surface2: #1e1e1e;
+  --border: #2a2a2a;
+  --text: #f0f0f0;
+  --muted: #666;
+  --orange: #ff5c00;
+  --orange-dim: rgba(255,92,0,0.12);
+  --yellow: #ffd60a;
+  --green: #00c97a;
+  --red: #ff3b3b;
+  --blue: #3b8fff;
+  --purple: #a855f7;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2rem 1rem 6rem;
+  overflow-x: hidden;
+}
+
+/* scanline effect */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.wrap { max-width: 980px; margin: 0 auto; }
+
+/* ── HERO HEADER ── */
+.hero {
+  position: relative;
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+  animation: slam 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.hero::before {
+  content: 'SCOPE';
+  position: absolute;
+  top: 0; right: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(5rem, 14vw, 10rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px #2a2a2a;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+  border: 1px solid var(--orange);
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: blink 1.2s ease infinite;
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+h1 .accent { color: var(--orange); }
+h1 .sub { display: block; color: var(--muted); font-size: 0.5em; letter-spacing: 0.05em; }
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.hero-stat-n {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.hero-stat-l {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ── SECTION ── */
+.section { margin-bottom: 3.5rem; }
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.sec-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+}
+
+.sec-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── STACK GRID ── */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stack-cell {
+  background: var(--surface);
+  padding: 1rem 1.1rem;
+  transition: background 0.15s;
+}
+
+.stack-cell:hover { background: var(--surface2); }
+
+.sc-layer {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.35rem;
+}
+
+.sc-tech {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.sc-alt {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+/* ── TIMELINE ── */
+.tl-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  overflow-x: auto;
+}
+
+.tl-bar {
+  display: flex;
+  height: 40px;
+  gap: 2px;
+  min-width: 540px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.tl-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 6px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: filter 0.2s;
+  cursor: default;
+}
+
+.tl-seg:hover { filter: brightness(1.2); }
+
+.tl-weeks {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.4rem;
+  min-width: 540px;
+}
+
+.tl-wk {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.tl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.tl-li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+
+.tl-dot {
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── PHASES ── */
+.phase {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-bottom: 0.6rem;
+  overflow: hidden;
+  background: var(--surface);
+  transition: border-color 0.2s;
+}
+
+.phase:hover { border-color: #444; }
+.phase.open  { border-color: var(--orange); }
+
+.ph-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ph-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  color: #000;
+}
+
+.ph-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex: 1;
+}
+
+.ph-dur {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.ph-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  padding: 2px 7px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ph-arrow {
+  color: var(--muted);
+  font-size: 0.7rem;
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+
+.phase.open .ph-arrow { transform: rotate(180deg); color: var(--orange); }
+
+.ph-body {
+  display: none;
+  padding: 0 1.1rem 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.phase.open .ph-body { display: block; }
+
+.task-list {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-list li {
+  font-size: 0.82rem;
+  color: #b0b0b0;
+  padding-left: 1.4rem;
+  position: relative;
+  line-height: 1.55;
+}
+
+.task-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+  font-size: 0.7rem;
+}
+
+.task-list li strong { color: var(--text); font-weight: 600; }
+
+.inline-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.52rem;
+  padding: 1px 6px;
+  border-radius: 2px;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  text-transform: uppercase;
+}
+
+.tag-admin   { background: rgba(255,92,0,0.15);  color: var(--orange); }
+.tag-user    { background: rgba(59,143,255,0.15); color: var(--blue);   }
+.tag-sec     { background: rgba(255,59,59,0.15);  color: var(--red);    }
+.tag-opt     { background: rgba(102,102,102,0.2); color: var(--muted);  }
+.tag-skip    { background: rgba(0,201,122,0.15);  color: var(--green);  }
+
+.complexity {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+
+.cx-pips { display: flex; gap: 3px; }
+.pip {
+  width: 8px; height: 8px;
+  border-radius: 1px;
+  background: var(--border);
+}
+.pip.on { background: var(--orange); }
+
+/* ── API TABLE ── */
+.api-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.api-table thead tr {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+
+.api-table th {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.api-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  line-height: 1.5;
+  color: #aaa;
+}
+
+.api-table tr:last-child td { border-bottom: none; }
+.api-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.method {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.m-get    { background: rgba(0,201,122,0.15); color: var(--green); }
+.m-post   { background: rgba(255,214,10,0.15); color: var(--yellow); }
+.m-patch  { background: rgba(59,143,255,0.15); color: var(--blue); }
+.m-delete { background: rgba(255,59,59,0.15);  color: var(--red);  }
+.m-put    { background: rgba(168,85,247,0.15); color: var(--purple); }
+
+.endpoint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text);
+}
+
+.role-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  padding: 1px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.rb-admin { background: rgba(255,92,0,0.15);  color: var(--orange); }
+.rb-user  { background: rgba(59,143,255,0.15); color: var(--blue); }
+.rb-pub   { background: rgba(102,102,102,0.2); color: var(--muted); }
+
+/* ── RISK TABLE ── */
+.risk-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.risk-table thead tr {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+
+.risk-table th {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.risk-table td {
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+  color: #aaa;
+}
+
+.risk-table tr:last-child td { border-bottom: none; }
+.risk-table tr:hover td { background: rgba(255,255,255,0.02); }
+.risk-name { color: var(--text); font-weight: 500; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.pill::before { content: '●'; font-size: 0.45rem; }
+.p-hi  { background: rgba(255,59,59,0.12);   color: var(--red);    }
+.p-med { background: rgba(255,214,10,0.12);  color: var(--yellow); }
+.p-lo  { background: rgba(0,201,122,0.12);   color: var(--green);  }
+
+/* ── DEP MAP ── */
+.dep-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.5rem;
+  overflow-x: auto;
+}
+
+.dep-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 620px;
+}
+
+.dep-node {
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.5rem 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  text-align: center;
+  background: var(--surface2);
+  line-height: 1.4;
+  transition: border-color 0.15s;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.dep-node:hover { border-color: var(--orange); }
+.dep-node.key   { border-color: var(--orange); color: var(--orange); }
+.dep-node.end   { border-color: var(--green);  color: var(--green);  }
+
+.dep-arr {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 0 0.4rem;
+  flex-shrink: 0;
+}
+
+.dep-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dep-note {
+  margin-top: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  display: flex;
+  gap: 0.5rem;
+  line-height: 1.6;
+}
+
+.dep-note::before { content: '//'; color: var(--orange); flex-shrink: 0; }
+
+/* ── RECS ── */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rec {
+  background: var(--surface);
+  padding: 1.2rem;
+  transition: background 0.15s;
+}
+
+.rec:hover { background: var(--surface2); }
+
+.rec-icon { font-size: 1.2rem; margin-bottom: 0.6rem; }
+
+.rec-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+
+.rec-body {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ── SCHEMA BOX ── */
+.schema-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.schema-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.schema-head {
+  background: var(--surface2);
+  padding: 0.5rem 0.85rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--border);
+  color: var(--orange);
+}
+
+.schema-fields {
+  list-style: none;
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.schema-fields li {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: #888;
+}
+
+.schema-fields li span {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.schema-fields li .pk { color: var(--yellow); }
+.schema-fields li .fk { color: var(--blue);   }
+
+/* ── ANIM ── */
+@keyframes slam {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.section { animation: slam 0.5s ease both; }
+.section:nth-child(2) { animation-delay: 0.05s; }
+.section:nth-child(3) { animation-delay: 0.10s; }
+.section:nth-child(4) { animation-delay: 0.15s; }
+.section:nth-child(5) { animation-delay: 0.20s; }
+.section:nth-child(6) { animation-delay: 0.25s; }
+.section:nth-child(7) { animation-delay: 0.30s; }
+.section:nth-child(8) { animation-delay: 0.35s; }
+.section:nth-child(9) { animation-delay: 0.40s; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Full-Stack · E-Commerce · Complex</div>
+    <h1>
+      E-Commerce<br/>
+      <span class="accent">Web App</span>
+      <span class="sub">Product Catalog · Cart · Orders · RBAC · Admin Dashboard</span>
+    </h1>
+    <div class="hero-meta">
+      <div class="hero-stat"><span class="hero-stat-n">8</span><span class="hero-stat-l">Phases</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">8–10w</span><span class="hero-stat-l">Duration</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">10</span><span class="hero-stat-l">Risks</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">2</span><span class="hero-stat-l">User Roles</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">24+</span><span class="hero-stat-l">API Endpoints</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">★★★</span><span class="hero-stat-l">Complexity</span></div>
+    </div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">00</span>
+      <span class="sec-title">Recommended Tech Stack</span>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-cell">
+        <div class="sc-layer">Frontend</div>
+        <div class="sc-tech">React + Vite</div>
+        <div class="sc-alt">Alt: Next.js (better SEO)</div>
+      </div>
+      <div class="stack-cell">
+        <div class="sc-layer">State</div>
+        <div class="sc-tech">Zustand / Redux</div>
+        <div class="sc-alt">For cart + auth state</div>
+      </div>
+      <div class="stack-cell">
+        <div class="sc-layer">Backend</div>
+        <div class="sc-tech">Node + Express</div>
+        <div class="sc-alt">Alt: Django REST</div>
+      </div>
+      <div class="stack-cell">
+        <div class="sc-layer">Database</div>
+        <div class="sc-tech">PostgreSQL</div>
+        <div class="sc-alt">via Supabase (free tier)</div>
+      </div>
+      <div class="stack-cell">
+        <div class="sc-layer">Auth</div>
+        <div class="sc-tech">JWT + RBAC</div>
+        <div class="sc-alt">Roles: admin / user</div>
+      </div>
+      <div class="stack-cell">
+        <div class="sc-layer">Payments</div>
+        <div class="sc-tech">Stripe (test mode)</div>
+        <div class="sc-alt">Alt: mock checkout</div>
+      </div>
+      <div class="stack-cell">
+        <div class="sc-layer">File Storage</div>
+        <div class="sc-tech">Cloudinary</div>
+        <div class="sc-alt">Product image uploads</div>
+      </div>
+      <div class="stack-cell">
+        <div class="sc-layer">Deploy</div>
+        <div class="sc-tech">Vercel + Render</div>
+        <div class="sc-alt">Alt: Railway, Fly.io</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">Visual Timeline</span>
+    </div>
+    <div class="tl-wrap">
+      <div class="tl-bar">
+        <div class="tl-seg" style="flex:2;background:#3a3a3a;color:#aaa;">P1</div>
+        <div class="tl-seg" style="flex:3;background:#1d4ed8;color:#fff;">P2 Auth</div>
+        <div class="tl-seg" style="flex:4;background:#ff5c00;color:#fff;">P3 Catalog</div>
+        <div class="tl-seg" style="flex:3;background:#ffd60a;color:#000;">P4 Cart</div>
+        <div class="tl-seg" style="flex:4;background:#7c3aed;color:#fff;">P5 Orders</div>
+        <div class="tl-seg" style="flex:4;background:#dc2626;color:#fff;">P6 Admin</div>
+        <div class="tl-seg" style="flex:3;background:#059669;color:#fff;">P7 Deploy</div>
+        <div class="tl-seg" style="flex:3;background:#374151;color:#9ca3af;">P8 Polish</div>
+      </div>
+      <div class="tl-weeks">
+        <div class="tl-wk" style="flex:2">Wk 1</div>
+        <div class="tl-wk" style="flex:3">Wk 1–2</div>
+        <div class="tl-wk" style="flex:4">Wk 2–4</div>
+        <div class="tl-wk" style="flex:3">Wk 4–5</div>
+        <div class="tl-wk" style="flex:4">Wk 5–6</div>
+        <div class="tl-wk" style="flex:4">Wk 6–7</div>
+        <div class="tl-wk" style="flex:3">Wk 8</div>
+        <div class="tl-wk" style="flex:3">Wk 8–10</div>
+      </div>
+      <div class="tl-legend">
+        <div class="tl-li"><div class="tl-dot" style="background:#3a3a3a"></div>Planning</div>
+        <div class="tl-li"><div class="tl-dot" style="background:#1d4ed8"></div>Auth & RBAC</div>
+        <div class="tl-li"><div class="tl-dot" style="background:#ff5c00"></div>Product Catalog</div>
+        <div class="tl-li"><div class="tl-dot" style="background:#ffd60a"></div>Cart</div>
+        <div class="tl-li"><div class="tl-dot" style="background:#7c3aed"></div>Orders</div>
+        <div class="tl-li"><div class="tl-dot" style="background:#dc2626"></div>Admin Dashboard</div>
+        <div class="tl-li"><div class="tl-dot" style="background:#059669"></div>Deployment</div>
+        <div class="tl-li"><div class="tl-dot" style="background:#374151"></div>Polish</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASES -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">Phase Breakdown</span>
+    </div>
+
+    <!-- P1 -->
+    <div class="phase open">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#3a3a3a;color:#aaa;">P1</span>
+        <span class="ph-name">Architecture & Data Modeling</span>
+        <span class="ph-dur">4–5 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li><strong>Design all DB schemas</strong> before touching code: users, products, categories, orders, order_items, cart, reviews</li>
+          <li>Define the full API contract: every endpoint, method, payload, and response shape</li>
+          <li>Map RBAC rules: what each role (admin/user/guest) can and cannot access</li>
+          <li>Set up monorepo or separate repos; configure ESLint, Prettier, and Husky pre-commit hooks</li>
+          <li>Draw the system architecture: client → API → DB + Cloudinary + Stripe</li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+          Low effort — but skipping this phase costs 3× the time later
+        </div>
+      </div>
+    </div>
+
+    <!-- P2 -->
+    <div class="phase">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#1d4ed8;color:#fff;">P2</span>
+        <span class="ph-name">Auth & Role-Based Access Control</span>
+        <span class="ph-dur">5–6 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li><strong>Register / Login endpoints</strong> — hash passwords with bcrypt (12+ rounds)</li>
+          <li>Issue JWT access token (15m) + refresh token (7d, httpOnly cookie) <span class="inline-tag tag-sec">security</span></li>
+          <li>Store <code>role</code> field on user: <code>admin</code> | <code>user</code></li>
+          <li>Build auth middleware: <code>authenticate</code> (verifies token) + <code>authorize(...roles)</code> (checks role)</li>
+          <li>Frontend: Login/Register pages, Axios interceptor for token auto-refresh, protected route wrapper</li>
+          <li>Test: wrong password, expired token, forbidden role access, duplicate email</li>
+          <li><strong>Shortcut available:</strong> Use Supabase Auth with custom <code>role</code> metadata — saves 3–4 days <span class="inline-tag tag-skip">shortcut</span></li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip"></div></div>
+          High — auth bugs = security vulnerabilities; test every edge case
+        </div>
+      </div>
+    </div>
+
+    <!-- P3 -->
+    <div class="phase">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#ff5c00;color:#fff;">P3</span>
+        <span class="ph-name">Product Catalog & Search</span>
+        <span class="ph-dur">1–1.5 weeks</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li><strong>CRUD APIs for products</strong> — create/update/delete (admin only) <span class="inline-tag tag-admin">admin</span></li>
+          <li>Product listing with <strong>pagination, filtering</strong> (category, price range) and sorting (price, newest)</li>
+          <li>Single product detail page with images, description, stock count</li>
+          <li>Category management: create/assign categories to products <span class="inline-tag tag-admin">admin</span></li>
+          <li>Image upload to <strong>Cloudinary</strong> — store only the URL in DB, not the binary</li>
+          <li>Basic text search on product name and description (PostgreSQL <code>ILIKE</code> or full-text search)</li>
+          <li>Frontend: Product grid, filters sidebar, product detail page, image gallery</li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div></div>
+          Medium — most user-facing work; frontend takes the longest here
+        </div>
+      </div>
+    </div>
+
+    <!-- P4 -->
+    <div class="phase">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#ffd60a;color:#000;">P4</span>
+        <span class="ph-name">Shopping Cart</span>
+        <span class="ph-dur">4–5 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li><strong>Guest cart</strong>: store in localStorage; merge into DB cart on login <span class="inline-tag tag-user">user</span></li>
+          <li>Cart API: add item, update quantity, remove item, clear cart</li>
+          <li>Stock validation on add-to-cart — can't add more than available stock</li>
+          <li>Cart sidebar/drawer with real-time quantity controls and subtotal</li>
+          <li>Persist cart server-side in a <code>cart_items</code> table tied to user_id</li>
+          <li>Cart item count badge on navbar icon</li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div></div>
+          Medium — guest-to-user cart merge is the trickiest part
+        </div>
+      </div>
+    </div>
+
+    <!-- P5 -->
+    <div class="phase">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#7c3aed;color:#fff;">P5</span>
+        <span class="ph-name">Checkout & Order Management</span>
+        <span class="ph-dur">1 week</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li><strong>Checkout flow:</strong> shipping address → payment → order confirmation</li>
+          <li>Integrate <strong>Stripe</strong> (test mode): create payment intent on backend, confirm on frontend</li>
+          <li>On successful payment: create order + order_items, decrement stock, clear cart — all in one DB transaction</li>
+          <li>Order statuses: <code>pending</code> → <code>processing</code> → <code>shipped</code> → <code>delivered</code> → <code>cancelled</code></li>
+          <li>User: view order history and individual order detail with tracking status</li>
+          <li>Send order confirmation email (Resend or Nodemailer) <span class="inline-tag tag-opt">optional</span></li>
+          <li><strong>No Stripe?</strong> Build a mock checkout that skips payment — still creates the full order flow <span class="inline-tag tag-skip">shortcut</span></li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip"></div></div>
+          High — DB transactions + payment integration; most business-critical phase
+        </div>
+      </div>
+    </div>
+
+    <!-- P6 -->
+    <div class="phase">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#dc2626;color:#fff;">P6</span>
+        <span class="ph-name">Admin Dashboard</span>
+        <span class="ph-dur">1 week</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li><strong>Product management table:</strong> add, edit, delete, toggle in-stock <span class="inline-tag tag-admin">admin</span></li>
+          <li><strong>Order management:</strong> list all orders, filter by status, update order status</li>
+          <li><strong>User management:</strong> list users, deactivate accounts <span class="inline-tag tag-admin">admin</span></li>
+          <li>Dashboard overview: total revenue, order count, top-selling products (simple aggregates)</li>
+          <li>Protect all admin routes — 403 if non-admin user tries to access</li>
+          <li>Inventory alerts: highlight products with stock below threshold <span class="inline-tag tag-opt">optional</span></li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div></div>
+          Medium-high — lots of UI tables + strict authorization enforcement
+        </div>
+      </div>
+    </div>
+
+    <!-- P7 -->
+    <div class="phase">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#059669;color:#fff;">P7</span>
+        <span class="ph-name">Deployment</span>
+        <span class="ph-dur">3–4 days</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li>Deploy frontend to <strong>Vercel</strong> (connect GitHub for auto-preview deploys)</li>
+          <li>Deploy backend to <strong>Render or Railway</strong> — these handle long-running servers (unlike Vercel)</li>
+          <li>Set all environment variables on both platforms — never hardcode secrets</li>
+          <li>Run DB migrations on production PostgreSQL instance</li>
+          <li>Update CORS allowed origins to production frontend URL</li>
+          <li>Switch Stripe from test mode keys to live keys only when ready for real payments</li>
+          <li>Smoke-test every user flow on the live URL: browse → cart → checkout → order history</li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+          Medium — procedural checklist work; easy to miss env vars
+        </div>
+      </div>
+    </div>
+
+    <!-- P8 -->
+    <div class="phase">
+      <div class="ph-head" onclick="toggle(this)">
+        <span class="ph-num" style="background:#374151;color:#9ca3af;">P8</span>
+        <span class="ph-name">Hardening & Polish</span>
+        <span class="ph-dur">Ongoing</span>
+        <span class="ph-arrow">▼</span>
+      </div>
+      <div class="ph-body">
+        <ul class="task-list">
+          <li>Rate-limit login and registration routes (express-rate-limit)</li>
+          <li>Add helmet.js for security headers (XSS, CSRF, clickjacking protection)</li>
+          <li>Input sanitization on all user-submitted fields — never trust the client</li>
+          <li>Lighthouse audit: target 90+ Performance, 100 Accessibility</li>
+          <li>Product reviews / ratings <span class="inline-tag tag-opt">optional</span></li>
+          <li>Wishlist / save for later <span class="inline-tag tag-opt">optional</span></li>
+          <li>Product recommendations ("You might also like") <span class="inline-tag tag-opt">optional</span></li>
+        </ul>
+        <div class="complexity">
+          Complexity:
+          <div class="cx-pips"><div class="pip on"></div><div class="pip on"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+          Medium — non-negotiable for anything production-ready
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DB SCHEMA -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">Database Schema Overview</span>
+    </div>
+    <div class="schema-grid">
+      <div class="schema-card">
+        <div class="schema-head">users</div>
+        <ul class="schema-fields">
+          <li><span class="pk">id</span> · uuid PK</li>
+          <li><span>email</span> · varchar unique</li>
+          <li><span>password_hash</span> · varchar</li>
+          <li><span>role</span> · admin | user</li>
+          <li><span>created_at</span> · timestamp</li>
+        </ul>
+      </div>
+      <div class="schema-card">
+        <div class="schema-head">products</div>
+        <ul class="schema-fields">
+          <li><span class="pk">id</span> · uuid PK</li>
+          <li><span class="fk">category_id</span> · FK</li>
+          <li><span>name, slug</span> · varchar</li>
+          <li><span>price</span> · decimal(10,2)</li>
+          <li><span>stock</span> · integer</li>
+          <li><span>image_url</span> · text</li>
+        </ul>
+      </div>
+      <div class="schema-card">
+        <div class="schema-head">orders</div>
+        <ul class="schema-fields">
+          <li><span class="pk">id</span> · uuid PK</li>
+          <li><span class="fk">user_id</span> · FK</li>
+          <li><span>total</span> · decimal(10,2)</li>
+          <li><span>status</span> · enum</li>
+          <li><span>shipping_addr</span> · jsonb</li>
+          <li><span>stripe_pi_id</span> · varchar</li>
+        </ul>
+      </div>
+      <div class="schema-card">
+        <div class="schema-head">order_items</div>
+        <ul class="schema-fields">
+          <li><span class="pk">id</span> · uuid PK</li>
+          <li><span class="fk">order_id</span> · FK</li>
+          <li><span class="fk">product_id</span> · FK</li>
+          <li><span>quantity</span> · integer</li>
+          <li><span>unit_price</span> · decimal</li>
+        </ul>
+      </div>
+      <div class="schema-card">
+        <div class="schema-head">cart_items</div>
+        <ul class="schema-fields">
+          <li><span class="pk">id</span> · uuid PK</li>
+          <li><span class="fk">user_id</span> · FK</li>
+          <li><span class="fk">product_id</span> · FK</li>
+          <li><span>quantity</span> · integer</li>
+        </ul>
+      </div>
+      <div class="schema-card">
+        <div class="schema-head">categories</div>
+        <ul class="schema-fields">
+          <li><span class="pk">id</span> · uuid PK</li>
+          <li><span>name</span> · varchar unique</li>
+          <li><span>slug</span> · varchar</li>
+          <li><span>description</span> · text</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- API ENDPOINTS -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-title">Key API Endpoints</span>
+    </div>
+    <table class="api-table">
+      <thead>
+        <tr>
+          <th>Method</th>
+          <th>Endpoint</th>
+          <th>Description</th>
+          <th>Access</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/auth/register</td><td>Create new user account</td><td><span class="role-badge rb-pub">Public</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/auth/login</td><td>Login, receive tokens</td><td><span class="role-badge rb-pub">Public</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/auth/refresh</td><td>Refresh access token</td><td><span class="role-badge rb-pub">Public</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td class="endpoint">/products</td><td>List products (paginated, filterable)</td><td><span class="role-badge rb-pub">Public</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td class="endpoint">/products/:id</td><td>Product detail</td><td><span class="role-badge rb-pub">Public</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/products</td><td>Create product + image upload</td><td><span class="role-badge rb-admin">Admin</span></td></tr>
+        <tr><td><span class="method m-patch">PATCH</span></td><td class="endpoint">/products/:id</td><td>Update product details / stock</td><td><span class="role-badge rb-admin">Admin</span></td></tr>
+        <tr><td><span class="method m-delete">DELETE</span></td><td class="endpoint">/products/:id</td><td>Delete product (soft delete)</td><td><span class="role-badge rb-admin">Admin</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td class="endpoint">/cart</td><td>Get current user's cart</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/cart/items</td><td>Add item to cart</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-patch">PATCH</span></td><td class="endpoint">/cart/items/:id</td><td>Update item quantity</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-delete">DELETE</span></td><td class="endpoint">/cart/items/:id</td><td>Remove item from cart</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/orders</td><td>Create order from cart (DB transaction)</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td class="endpoint">/orders</td><td>User's order history</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td class="endpoint">/orders/:id</td><td>Order detail + items</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td class="endpoint">/admin/orders</td><td>All orders (admin view)</td><td><span class="role-badge rb-admin">Admin</span></td></tr>
+        <tr><td><span class="method m-patch">PATCH</span></td><td class="endpoint">/admin/orders/:id</td><td>Update order status</td><td><span class="role-badge rb-admin">Admin</span></td></tr>
+        <tr><td><span class="method m-get">GET</span></td><td class="endpoint">/admin/users</td><td>List all users</td><td><span class="role-badge rb-admin">Admin</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/payments/intent</td><td>Create Stripe payment intent</td><td><span class="role-badge rb-user">User</span></td></tr>
+        <tr><td><span class="method m-post">POST</span></td><td class="endpoint">/payments/webhook</td><td>Stripe webhook (confirm payment)</td><td><span class="role-badge rb-pub">System</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DEPENDENCY MAP -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-title">Dependency Map</span>
+    </div>
+    <div class="dep-box">
+      <div class="dep-flow">
+        <div class="dep-node key">P1<br/>Planning</div>
+        <div class="dep-arr">→</div>
+        <div class="dep-stack">
+          <div class="dep-node">P2 · Auth</div>
+          <div class="dep-node">P3 · Catalog (FE)</div>
+        </div>
+        <div class="dep-arr">→</div>
+        <div class="dep-node">P4 · Cart</div>
+        <div class="dep-arr">→</div>
+        <div class="dep-node">P5 · Orders</div>
+        <div class="dep-arr">→</div>
+        <div class="dep-stack">
+          <div class="dep-node">P6 · Admin</div>
+          <div class="dep-node">P7 · Deploy</div>
+        </div>
+        <div class="dep-arr">→</div>
+        <div class="dep-node end">P8<br/>Polish</div>
+      </div>
+      <div class="dep-note">
+        P2 (Auth) and P3 frontend with mock data can run in parallel after planning.
+        P4 (Cart) requires Auth to be done — cart must be user-scoped.
+        P5 (Orders) requires both Cart and Auth — checkout needs both.
+        P6 (Admin) and P7 (Deploy) can start in parallel once P5 is stable.
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK REGISTER -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <span class="sec-title">Risk Register</span>
+    </div>
+    <table class="risk-table">
+      <thead>
+        <tr>
+          <th style="width:26%">Risk</th>
+          <th style="width:10%">Likelihood</th>
+          <th style="width:10%">Impact</th>
+          <th>Mitigation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="risk-name">Broken DB transaction on checkout</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td><span class="pill p-hi">Critical</span></td>
+          <td>Wrap order creation + stock decrement + cart clear in a single DB transaction. If Stripe fails, rollback everything. Test with Stripe's failure test card.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">JWT secret exposed in repo</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td><span class="pill p-hi">Critical</span></td>
+          <td>Add .env to .gitignore before first commit. Use platform env vars in prod. Rotate immediately if leaked — all existing tokens become invalid.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Missing RBAC on admin routes</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td><span class="pill p-hi">Critical</span></td>
+          <td>Every admin route must run the <code>authorize('admin')</code> middleware. Write integration tests that verify a normal user gets 403 on admin endpoints.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Race condition on stock decrement</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td>Use SQL <code>UPDATE products SET stock = stock - qty WHERE stock >= qty</code> — atomic, prevents overselling. Check rows affected = 1, else reject order.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Stripe webhook not verified</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td>Always verify the webhook signature using <code>stripe.webhooks.constructEvent()</code>. Never trust the payload without verification — it's trivially forgeable.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Guest cart lost on login</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td>On login, read localStorage cart and merge with server-side cart. Deduplicate items; sum quantities for existing products.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Scope creep (wishlists, reviews, etc.)</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td>Strict MVP list locked in P1. Ship a working store first. Extras go on a post-launch backlog.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">No pagination on product list</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td>Build cursor or offset pagination into the API from day one. Adding it later breaks the frontend and requires an API version bump.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Images stored in DB as base64</span></td>
+          <td><span class="pill p-med">Medium</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td>Never store image binaries in the database. Always upload to Cloudinary and store the returned URL string. DB bloat kills performance fast.</td>
+        </tr>
+        <tr>
+          <td><span class="risk-name">Backend cold starts on free Render tier</span></td>
+          <td><span class="pill p-hi">High</span></td>
+          <td><span class="pill p-lo">Low</span></td>
+          <td>Free tier servers sleep after 15 min idle. Add a loading state on the frontend and a keep-alive cron ping, or upgrade to a paid instance.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RECOMMENDATIONS -->
+  <div class="section">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <span class="sec-title">Key Recommendations</span>
+    </div>
+    <div class="rec-grid">
+      <div class="rec">
+        <div class="rec-icon">⚡</div>
+        <div class="rec-title">Skip Stripe First</div>
+        <div class="rec-body">Build a mock checkout that creates the full order flow without real payments. Add Stripe only once the order system is stable. Saves 3–4 days early on.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">🔑</div>
+        <div class="rec-title">Supabase Auth = Free P2</div>
+        <div class="rec-body">Gives you JWT, refresh tokens, email verification, RBAC metadata and OAuth out of the box. Eliminates the entire auth phase without sacrificing learning value.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">🗄️</div>
+        <div class="rec-title">Use DB Transactions</div>
+        <div class="rec-body">The checkout must create the order, decrement stock, and clear the cart atomically. A failed payment that already decremented stock is a real-world disaster.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">☁️</div>
+        <div class="rec-title">Cloudinary for Images</div>
+        <div class="rec-body">Free tier handles 25GB storage and transformations. Never store images in PostgreSQL — it destroys query performance and backup sizes.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">🧪</div>
+        <div class="rec-title">Test RBAC Exhaustively</div>
+        <div class="rec-body">Write integration tests that confirm a normal user gets 403 on every admin route. Authorization bugs are the most common security flaw in full-stack apps.</div>
+      </div>
+      <div class="rec">
+        <div class="rec-icon">📄</div>
+        <div class="rec-title">Soft Delete Everything</div>
+        <div class="rec-body">Add <code>deleted_at</code> timestamps to products and orders instead of hard deleting. Past orders reference products that may be deleted later — hard delete breaks order history.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function toggle(head) {
+  const phase = head.closest('.phase');
+  phase.classList.toggle('open');
+}
+</script>
+</body>
+</html>
